@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $n$. Among integer upper endpoints $m\\ge n+2$, determine all $m$ where $\\delta_1(n,m)$ attains its global maximum, including ties.",
+      "id": "positive-lower-endpoint",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∃ a b : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $m\\ge n+2$, let $\\delta_1(n,m)$ be the natural density of positive integers $k$ with exactly one positive divisor $d$ satisfying $n<d<m$.",
+      "id": "exactly-one-positive-divisor",
+      "lean_fragment": "def erdos692ExactlyOneDivisorIn (n m k : ℕ) : Prop :=\n  ∃! d : ℕ, n < d ∧ d < m ∧ d ∣ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Natural density is the limiting proportion among the integers from $1$ to $X$ as $X$ tends to infinity.",
+      "id": "natural-density",
+      "lean_fragment": "def erdos692HasDensity (A : Set ℕ) (t : ℝ) : Prop :=\n  Tendsto\n    (fun x : ℕ => (((Finset.range x).filter fun k => k ∈ A).card : ℝ) / (x : ℝ))\n    atTop (nhds t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L(n,m)$ be the least common multiple of the integers strictly between $n$ and $m$. The period proportion is\n$$R(n,m)=\\frac{1}{L(n,m)}\\#\\bigl\\{0\\le r<L(n,m):\\#\\{d\\in\\mathbb{Z}:n<d<m,\\ d\\mid r\\}=1\\bigr\\}.$$",
+      "id": "period-count",
+      "lean_fragment": "def erdos692PeriodDensity (n m : ℕ) : ℚ :=\n  let period := (Finset.Ioo n m).lcm id\n  let count := ((Finset.range period).filter fun k =>\n    ((Finset.Ioo n m).filter fun d => d ∣ k).card = 1).card\n  (count : ℚ) / (period : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q(a,b)=\\prod_{a<p\\le b,\\ p\\ \\mathrm{prime}}(1-1/p)$.",
+      "id": "prime-avoidance-product",
+      "lean_fragment": "def erdos692PrimeAvoidance (a b : ℕ) : ℚ :=\n  ∏ p ∈ (Finset.Ioc a b).filter fun p => p.Prime, (1 - 1 / (p : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $a$ to be the least integer greater than $n$ with $Q(n,a)<1/(2(n+1))$, and $b$ the least integer greater than $a$ with $Q(a,b)<1/(2(n+1))$.",
+      "id": "least-cutoffs",
+      "lean_fragment": "def erdos692PrimeCutoff (n a : ℕ) : Set ℕ :=\n  {b | a < b ∧ erdos692PrimeAvoidance a b < 1 / (2 * ((n : ℚ) + 1))}\n\n/-- The two least cutoffs and period counts give all globally maximizing endpoints. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∃ a b : ℕ,\n    IsLeast (erdos692PrimeCutoff n n) a ∧\n    IsLeast (erdos692PrimeCutoff n a) b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that both cutoffs exist and that the period counts below give the exact density for every $m\\ge n+2$.",
+      "id": "exact-density-for-every-endpoint",
+      "lean_fragment": "    IsLeast (erdos692PrimeCutoff n n) a ∧\n    IsLeast (erdos692PrimeCutoff n a) b ∧\n    (∀ m : ℕ, n + 2 ≤ m →\n      erdos692HasDensity {k | erdos692ExactlyOneDivisorIn n m k}\n        (erdos692PeriodDensity n m : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then prove that $m$ is a global maximizer exactly when $n+2\\le m\\le b$ and its period proportion is at least as large as that of every integer $j$ with $n+2\\le j\\le b$.",
+      "id": "all-global-maximizers",
+      "lean_fragment": "    (∀ m : ℕ,\n      (n + 2 ≤ m ∧ ∀ j : ℕ, n + 2 ≤ j →\n        erdos692Density n j ≤ erdos692Density n m) ↔\n      (n + 2 ≤ m ∧ m ≤ b ∧ ∀ j : ℕ, n + 2 ≤ j → j ≤ b →\n        erdos692PeriodDensity n j ≤ erdos692PeriodDensity n m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19a019a719a2a6fc2a242d756fc0a8998b3d7bbc",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for two least bounds defined by products over primes, the exact density from a full period for each eligible upper endpoint, and a finite comparison that identifies every globally maximizing endpoint, including ties.",
+      "credit": "Paul Erdős posed the maximum location question recorded by T. F. Bloom in Erdős Problems. Stijn Cambie studied the adjoining unimodality question. The two cutoff rule is the proposed form of answer in this submission.",
+      "motivation": "Erdős asks where the density of positive integers with exactly one positive divisor strictly inside the interval is largest as the integer upper endpoint varies for a fixed positive lower endpoint.",
+      "statement": "Fix a positive integer $n$. Among integer upper endpoints $m\\ge n+2$, determine all $m$ where $\\delta_1(n,m)$ attains its global maximum, including ties.\n\nOne precise form of answer is the following finite rule. Let $Q(a,b)=\\prod_{a<p\\le b,\\ p\\ \\mathrm{prime}}(1-1/p)$. Take $a$ to be the least integer greater than $n$ with $Q(n,a)<1/(2(n+1))$, and $b$ the least integer greater than $a$ with $Q(a,b)<1/(2(n+1))$. Prove that both cutoffs exist and that the period counts below give the exact density for every $m\\ge n+2$. Then prove that $m$ is a global maximizer exactly when $n+2\\le m\\le b$ and its period proportion is at least as large as that of every integer $j$ with $n+2\\le j\\le b$.",
+      "title": "Which upper endpoints maximize Erdős’s one-divisor interval density?"
+    },
+    "zh": {
+      "contribution": "命题要求用素数乘积确定两个最小截断点，对每个合格上端点按一个完整周期精确计算密度，并通过有限比较判定所有全局最大点，包括并列情形。",
+      "credit": "最大点问题由保罗·厄尔德什提出，托马斯·布卢姆将其编录于厄尔德什问题目录。斯泰恩·坎比研究相邻的单峰性问句。双截断规则是本次录题给出的作答形式。",
+      "motivation": "固定正整数下端点后，厄尔德什询问哪些整数上端点能使恰有一个正约数落在开区间内的正整数密度达到最大。",
+      "statement": "固定正整数 $n$。在整数上端点 $m\\ge n+2$ 中，确定所有使 $\\delta_1(n,m)$ 达到全局最大值的 $m$，包括并列的上端点。\n\n一种精确的作答方式是证明以下有限判定规则。令 $Q(a,b)=\\prod_{a<p\\le b,\\ p\\ \\mathrm{prime}}(1-1/p)$。取 $a$ 为使 $Q(n,a)<1/(2(n+1))$ 的最小整数 $a>n$，再取 $b$ 为使 $Q(a,b)<1/(2(n+1))$ 的最小整数 $b>a$。证明这两个界都存在，并证明对所有 $m\\ge n+2$，下述周期比例等于自然密度。最后证明，$m$ 是全局最大点当且仅当 $n+2\\le m\\le b$，且它的周期比例不小于每个整数 $j$ 在 $n+2\\le j\\le b$ 时的周期比例。",
+      "title": "哪些上端点使厄尔德什的区间单约数密度达到最大？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-172910-B14B-ErdosOneDivisorIntervalDensityMaximizingEndpoint",
+  "review_scope": {
+    "boundary_cases": "The divisor interval excludes both endpoints. Each prime block excludes the left endpoint and includes the right endpoint. The period residue range includes zero and excludes the period length. The finite search includes both boundaries.",
+    "correspondence": {
+      "conclusion": "The target requires the two least cutoffs, the exact density at every admissible upper endpoint, and both directions of the finite characterization of global maximizers including all ties.",
+      "correspondence": "The natural lower endpoint carries a strict positivity guard. Lean uses the same one-divisor event and the real cast of the rational period fraction. Both comparisons put every eligible competitor on the smaller-or-equal side.",
+      "definitions": "The eligible divisors lie strictly between the endpoints. The manuscript specifies natural density, exact period counts using a least common multiple, and prime avoidance products.",
+      "hypotheses": "Both languages fix a positive integer lower endpoint. The upper endpoint and every comparison endpoint begin two steps above it. The two least cutoffs are selected in order for this same lower endpoint.",
+      "reviewer": "site-review-0d9oi6qATP_MGzyABqbZOn5YlgZREGTeXiGOK3sMPy8",
+      "scope": "Paul Erdős is credited for the independent second question recorded by Bloom. The finite rule is the submission’s proposed answer. The adjoining unimodality question has its own topic.",
+      "source_statement": "The final sentence of the main statement of Erdős Problems problem 692 asks where the one-divisor interval density achieves its maximum for a fixed lower endpoint."
+    },
+    "dependencies": "The frozen Lean input imports Mathlib. The mathematical obligations involve finite least common multiples and period counts, prime products, real limits and uniqueness, and the order comparison of exact densities.",
+    "domains": "The endpoints, sample bound, residues and Lean divisors are natural numbers. The eligible integer divisors in the manuscript are positive, so these are the same divisor candidates. Finite proportions are rational and density limits are real.",
+    "nonvacuity": "The first admissible upper endpoint has one divisor candidate and positive density. The ordered least cutoffs put this endpoint in the finite search. The density at every admissible endpoint is explicitly required to exist.",
+    "preparer": "site-publication-19a019a719a2a6fc2a242d756fc0a8998b3d7bbc",
+    "reviewer": "site-review-0d9oi6qATP_MGzyABqbZOn5YlgZREGTeXiGOK3sMPy8",
+    "source_sha256": "7b2d771a0a85b6bf630d28f2627e5c7b24d69a515eab65033543c51184e59da0",
+    "target_digest": "1ca5d40f6adc8a074bd9203907bb091efd8ab83c18c4ec4b9951daa670a303cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős Problems, problem 692, the final sentence of the main statement, asking where the density achieves its maximum for a fixed lower endpoint.",
+    "path": "README.md",
+    "prior_credit": "The catalog attributes the question to Paul Erdős and mentions Oberwolfach in 1986. Stijn Cambie’s paper concerns the adjoining unimodality question.",
+    "revision": "19a019a719a2a6fc2a242d756fc0a8998b3d7bbc",
+    "sha256": "7b2d771a0a85b6bf630d28f2627e5c7b24d69a515eab65033543c51184e59da0"
+  },
+  "source_digest": "7b2d771a0a85b6bf630d28f2627e5c7b24d69a515eab65033543c51184e59da0",
+  "sources": {
+    "README.md": {
+      "sha256": "7b2d771a0a85b6bf630d28f2627e5c7b24d69a515eab65033543c51184e59da0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped BigOperators Classical\n\n/-- Exactly one divisor of k lies strictly between n and m. -/\ndef erdos692ExactlyOneDivisorIn (n m k : ℕ) : Prop :=\n  ∃! d : ℕ, n < d ∧ d < m ∧ d ∣ k\n\n/-- Natural density, using the proportions in [0, x). -/\ndef erdos692HasDensity (A : Set ℕ) (t : ℝ) : Prop :=\n  Tendsto\n    (fun x : ℕ => (((Finset.range x).filter fun k => k ∈ A).card : ℝ) / (x : ℝ))\n    atTop (nhds t)\n\nnoncomputable def erdos692Density (n m : ℕ) : ℝ :=\n  if h : ∃ t, erdos692HasDensity {k | erdos692ExactlyOneDivisorIn n m k} t then\n    h.choose\n  else 0\n\n/-- The exact density candidate obtained by counting in one period. -/\ndef erdos692PeriodDensity (n m : ℕ) : ℚ :=\n  let period := (Finset.Ioo n m).lcm id\n  let count := ((Finset.range period).filter fun k =>\n    ((Finset.Ioo n m).filter fun d => d ∣ k).card = 1).card\n  (count : ℚ) / (period : ℚ)\n\n/-- The proportion of integers avoiding all prime divisors in (a, b]. -/\ndef erdos692PrimeAvoidance (a b : ℕ) : ℚ :=\n  ∏ p ∈ (Finset.Ioc a b).filter fun p => p.Prime, (1 - 1 / (p : ℚ))\n\ndef erdos692PrimeCutoff (n a : ℕ) : Set ℕ :=\n  {b | a < b ∧ erdos692PrimeAvoidance a b < 1 / (2 * ((n : ℚ) + 1))}\n\n/-- The two least cutoffs and period counts give all globally maximizing endpoints. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∃ a b : ℕ,\n    IsLeast (erdos692PrimeCutoff n n) a ∧\n    IsLeast (erdos692PrimeCutoff n a) b ∧\n    (∀ m : ℕ, n + 2 ≤ m →\n      erdos692HasDensity {k | erdos692ExactlyOneDivisorIn n m k}\n        (erdos692PeriodDensity n m : ℝ)) ∧\n    (∀ m : ℕ,\n      (n + 2 ≤ m ∧ ∀ j : ℕ, n + 2 ≤ j →\n        erdos692Density n j ≤ erdos692Density n m) ↔\n      (n + 2 ≤ m ∧ m ≤ b ∧ ∀ j : ℕ, n + 2 ≤ j → j ≤ b →\n        erdos692PeriodDensity n j ≤ erdos692PeriodDensity n m))\n",
+    "state": "preparing",
+    "target_digest": "1ca5d40f6adc8a074bd9203907bb091efd8ab83c18c4ec4b9951daa670a303cc"
+  },
+  "target_id": "proposition"
+}

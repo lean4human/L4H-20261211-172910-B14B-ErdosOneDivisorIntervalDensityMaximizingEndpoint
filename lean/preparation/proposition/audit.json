@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive range begins at one. For endpoint zero the implication gives no density or maximizer assertion.",
+      "clause": "positive-lower-endpoint",
+      "conclusion": "After choosing a positive lower endpoint, the target requires cutoffs for that endpoint and an all-endpoints criterion.",
+      "definitions": "The lower endpoint is a natural number, which agrees with the integer type on the positive range.",
+      "dependencies": "The displayed guard works with natural order and addition imported through Mathlib.",
+      "hypotheses": "The first sentence fixes a positive integer. Lean puts the positivity condition before selecting either cutoff.",
+      "nonvacuity": "The least admissible upper endpoint for each positive lower endpoint is its second successor.",
+      "quantifiers": "Every natural lower endpoint is considered under its own strict positivity premise.",
+      "scope_and_credit": "Erdős asks the location question in the catalog. This submission states its positive integer range explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A divisor equal to either endpoint is excluded. The natural input admits sample zero, whose single count has no limiting effect.",
+      "clause": "exactly-one-positive-divisor",
+      "conclusion": "The event holds exactly when the interval contains exactly one divisor of the sample.",
+      "definitions": "Eligibility means divisibility of the sample together with both strict interval inequalities.",
+      "dependencies": "The definition uses natural divisibility and the unique-existence quantifier.",
+      "hypotheses": "The lower endpoint is positive, so every eligible natural divisor also satisfies positivity.",
+      "nonvacuity": "At the least admissible upper endpoint the interval contains exactly one divisor candidate.",
+      "quantifiers": "For each sample integer, the uniqueness quantifier binds the eligible divisor.",
+      "scope_and_credit": "This open interval definition agrees with the first sentence of the catalog entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value of the sample proportion at bound zero is immaterial to convergence at infinity.",
+      "clause": "natural-density",
+      "conclusion": "The predicate specifies convergence to a real value, which has a unique limit when it exists.",
+      "definitions": "The numerator is a cardinality interpreted as a real number and the denominator is the sample bound.",
+      "dependencies": "The definition uses the order filter at infinity and the real neighborhood filter of the proposed limit.",
+      "hypotheses": "The positive sample convention in the manuscript gives the same limit as the natural range in Lean because the two counts differ by at most one.",
+      "nonvacuity": "For positive sample bounds the finite window has exactly as many slots as the denominator.",
+      "quantifiers": "The count is computed for each natural sample bound and convergence is taken as the bound grows.",
+      "scope_and_credit": "The catalog invokes density. The manuscript and Lean specify its natural-density meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Residue zero is included and the period length itself is excluded, as required for exactly one period.",
+      "clause": "period-count",
+      "conclusion": "The period density divides the number of residues whose eligible-divisor count equals one by the period.",
+      "definitions": "The period is the least common multiple of the open divisor interval. The second filter counts divisors of each residue.",
+      "dependencies": "The definition uses a finite least common multiple, a filtered finite range, and rational division.",
+      "hypotheses": "For eligible upper endpoints the interval includes the successor of the lower endpoint and all its members are positive.",
+      "nonvacuity": "The period is positive because all members of the interval are positive. At the first upper endpoint the interval is a singleton.",
+      "quantifiers": "For each pair of endpoints the finite outer filter runs through one complete residue range.",
+      "scope_and_credit": "The residue formula is the submission’s proposed exact calculation of the catalog density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime equal to the left bound is excluded, while a prime equal to the right bound participates.",
+      "clause": "prime-avoidance-product",
+      "conclusion": "The target uses the specified rational product as the quantity controlling each cutoff.",
+      "definitions": "The finite interval is open on the left and closed on the right, and each factor subtracts the reciprocal of a prime from one.",
+      "dependencies": "The definition uses the prime predicate on natural numbers and multiplication in the rationals.",
+      "hypotheses": "The cutoff clauses later ensure that each block has a right endpoint strictly above its left endpoint.",
+      "nonvacuity": "An empty product has value one, so it cannot pass the strict threshold for the positive lower endpoints in scope.",
+      "quantifiers": "The product ranges over precisely the primes in the finite interval for each pair of endpoints.",
+      "scope_and_credit": "The prime product and the cutoff construction are part of the proposed answer in the submission.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the product threshold and equality with the starting endpoint are both excluded.",
+      "clause": "least-cutoffs",
+      "conclusion": "The Lean target requires existence and leastness for both cutoff witnesses in their specified order.",
+      "definitions": "Each least element belongs to its cutoff set and is bounded above by every other qualifying candidate.",
+      "dependencies": "Rational comparison defines the cutoff sets. Prime product decay supplies nonempty sets and well-ordering supplies the least elements.",
+      "hypotheses": "Both sets impose a strict inequality on the endpoint and a strict product threshold with the original lower endpoint as parameter.",
+      "nonvacuity": "The two strict endpoint comparisons imply the second cutoff is at least two successors above the original lower endpoint.",
+      "quantifiers": "For each positive lower endpoint, the two existential witnesses are chosen together and the second search depends on the first witness.",
+      "scope_and_credit": "The cutoffs are a proposed finite method to locate the global maximum in the independently recorded endpoint question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The obligation includes the first eligible upper endpoint and all endpoints beyond the second cutoff.",
+      "clause": "exact-density-for-every-endpoint",
+      "conclusion": "The density exists with the displayed value. Uniqueness identifies the real value chosen by the density function.",
+      "definitions": "The density predicate applies to the exactly-one-divisor set at the real cast of the rational period proportion.",
+      "dependencies": "The clause depends on the event, the natural-density limit predicate, the residue count, and the rational-to-real cast.",
+      "hypotheses": "The lower endpoint is positive and the upper endpoint exceeds it by at least two.",
+      "nonvacuity": "The explicit existence result prevents the zero fallback in the real density function from deciding admissible comparisons.",
+      "quantifiers": "After the cutoff witnesses, the density obligation covers every admissible upper endpoint without an upper cutoff.",
+      "scope_and_credit": "The period identity is a requirement of the proposed answer, while the external question asks for the maximum location.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible endpoint and the second cutoff are included. Endpoints beyond the cutoff cannot be global maximizers under the equivalence.",
+      "clause": "all-global-maximizers",
+      "conclusion": "The full equivalence decides exactly which upper endpoints attain the global maximum and retains ties by using weak inequalities.",
+      "definitions": "The left side compares real natural densities. The right side compares rational period proportions in the stated finite interval.",
+      "dependencies": "Exact period counts and uniqueness identify the real values used in global comparison. A strict bound beyond the second cutoff supplies the finite search claim.",
+      "hypotheses": "Both sides require at least two steps above the lower endpoint. The finite side also requires both tested and comparison endpoints at most the second cutoff.",
+      "nonvacuity": "The ordered cutoff witnesses ensure the finite comparison set contains the first eligible upper endpoint and therefore attains a maximum.",
+      "quantifiers": "The equivalence covers every natural upper endpoint, with universal quantification over admissible comparison endpoints on each side.",
+      "scope_and_credit": "The catalog asks where the global maximum is attained. The proposed rule addresses that independent clause for every positive lower endpoint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "900d21ff1c1e1ad2a894d9bcc4f5f25169134a1913b8152838dabcc42604d515",
+  "repository": "lean4human/L4H-20261211-172910-B14B-ErdosOneDivisorIntervalDensityMaximizingEndpoint",
+  "reviewer_operation": "site-review-0d9oi6qATP_MGzyABqbZOn5YlgZREGTeXiGOK3sMPy8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős Problems problem 692 defines the density by requiring exactly one divisor in the open interval. The final sentence independently asks for the maximum location with the lower endpoint fixed. For integer upper endpoints below the first eligible endpoint, the divisor interval is empty, while the first eligible endpoint has positive density. The frozen text in both languages fixes a positive integer lower endpoint. The eight anchors cover the endpoint scope, divisor event, density limit, period count, prime product, both least cutoffs, exact density at every eligible endpoint, and the two directions of the global maximizer criterion including ties. The finite rule is identified as a proposed answer and the credit assigns the question to Erdős and the adjoining unimodality study to Cambie.",
+  "source_digest": "7b2d771a0a85b6bf630d28f2627e5c7b24d69a515eab65033543c51184e59da0",
+  "target_id": "proposition"
+}
