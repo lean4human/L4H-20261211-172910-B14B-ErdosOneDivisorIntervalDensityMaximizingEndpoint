@@ -24,6 +24,30 @@
           "value": "该目标要求给出一条精确的有限规则，判定哪些上端点使自然密度取得全局最大值，并涵盖所有并列最大点。"
         }
       },
+      "review": {
+        "boundary_cases": "The divisor interval excludes both endpoints. Each prime block excludes the left endpoint and includes the right endpoint. The period residue range includes zero and excludes the period length. The finite search includes both boundaries.",
+        "correspondence": {
+          "conclusion": "The target requires the two least cutoffs, the exact density at every admissible upper endpoint, and both directions of the finite characterization of global maximizers including all ties.",
+          "correspondence": "The natural lower endpoint carries a strict positivity guard. Lean uses the same one-divisor event and the real cast of the rational period fraction. Both comparisons put every eligible competitor on the smaller-or-equal side.",
+          "definitions": "The eligible divisors lie strictly between the endpoints. The manuscript specifies natural density, exact period counts using a least common multiple, and prime avoidance products.",
+          "hypotheses": "Both languages fix a positive integer lower endpoint. The upper endpoint and every comparison endpoint begin two steps above it. The two least cutoffs are selected in order for this same lower endpoint.",
+          "reviewer": "site-review-0d9oi6qATP_MGzyABqbZOn5YlgZREGTeXiGOK3sMPy8",
+          "scope": "Paul Erdős is credited for the independent second question recorded by Bloom. The finite rule is the submission’s proposed answer. The adjoining unimodality question has its own topic.",
+          "source_statement": "The final sentence of the main statement of Erdős Problems problem 692 asks where the one-divisor interval density achieves its maximum for a fixed lower endpoint."
+        },
+        "dependencies": "The frozen Lean input imports Mathlib. The mathematical obligations involve finite least common multiples and period counts, prime products, real limits and uniqueness, and the order comparison of exact densities.",
+        "domains": "The endpoints, sample bound, residues and Lean divisors are natural numbers. The eligible integer divisors in the manuscript are positive, so these are the same divisor candidates. Finite proportions are rational and density limits are real.",
+        "evidence": {
+          "audit_sha256": "d38f547398b88ba40cceac908072f173590f0936cdd6131c26de4c5ff5f33130",
+          "owner_pull_request": 1,
+          "proposal_sha256": "900d21ff1c1e1ad2a894d9bcc4f5f25169134a1913b8152838dabcc42604d515"
+        },
+        "nonvacuity": "The first admissible upper endpoint has one divisor candidate and positive density. The ordered least cutoffs put this endpoint in the finite search. The density at every admissible endpoint is explicitly required to exist.",
+        "preparer": "site-publication-19a019a719a2a6fc2a242d756fc0a8998b3d7bbc",
+        "reviewer": "site-review-0d9oi6qATP_MGzyABqbZOn5YlgZREGTeXiGOK3sMPy8",
+        "source_sha256": "7b2d771a0a85b6bf630d28f2627e5c7b24d69a515eab65033543c51184e59da0",
+        "target_digest": "1ca5d40f6adc8a074bd9203907bb091efd8ab83c18c4ec4b9951daa670a303cc"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "19a019a719a2a6fc2a242d756fc0a8998b3d7bbc",
         "sha256": "7b2d771a0a85b6bf630d28f2627e5c7b24d69a515eab65033543c51184e59da0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ca5d40f6adc8a074bd9203907bb091efd8ab83c18c4ec4b9951daa670a303cc"
     }
   }
